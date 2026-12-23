@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1422"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest">
+<title>ROYAL STRIKE — ALPAJ MAP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091321;color:#f4f6fb;font-family:system-ui,Arial;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 15px}
+header{height:62px;background:#07101b;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #ffffff20}
+.logo{font-weight:1000;color:#ffcc65;letter-spacing:1px;font-size:20px}.small{font-size:10px;color:#aebdd0;letter-spacing:2px}
+main{max-width:950px;margin:auto;padding:13px}.panel{background:linear-gradient(145deg,#1b3049,#101d30);border:1px solid #ffffff24;border-radius:16px;padding:14px;margin-bottom:12px}
+.lobby{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:330px;background:linear-gradient(130deg,#263f57,#102033)}
+h1{margin:3px 0 6px;font-size:34px}.gold{color:#ffca61}.muted{color:#aebdd0;font-size:12px}
+.avatarStage{height:300px;position:relative;display:grid;place-items:center;perspective:800px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#56735d66,transparent 55%),linear-gradient(#29415a,#13253a)}
+.avatarStage:after{content:"";position:absolute;bottom:24px;width:170px;height:25px;border-radius:50%;background:#0008;filter:blur(9px)}
+.avatar{position:relative;width:112px;height:238px;transform-style:preserve-3d;animation:turn 7s linear infinite;z-index:1}
+@keyframes turn{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+.head{position:absolute;top:4px;left:34px;width:45px;height:48px;border-radius:45% 45% 42% 42%;background:linear-gradient(90deg,#8e5739,#e0a477 48%,#9b6040);border:3px solid #202b36}
+.hair{position:absolute;top:-4px;left:31px;width:52px;height:25px;border-radius:50% 50% 20% 20%;background:#20232a;z-index:2}
+.visor{position:absolute;top:21px;left:35px;width:43px;height:12px;background:linear-gradient(90deg,#111,#55d9e5,#111);border:2px solid #26303a;border-radius:7px;z-index:3}
+.torso{position:absolute;top:51px;left:20px;width:73px;height:91px;background:linear-gradient(90deg,#263c38,#64775b 45%,#25372f);clip-path:polygon(18% 0,82% 0,100% 25%,85% 100%,15% 100%,0 25%);border:2px solid #b3a36b}
+.strap{position:absolute;top:55px;left:48px;width:13px;height:82px;background:#c6a65d;transform:rotate(18deg);z-index:2;opacity:.9}
+.belt{position:absolute;top:132px;left:22px;width:69px;height:13px;background:#252a2d;border:2px solid #b18b4c}
+.leg{position:absolute;top:143px;width:29px;height:82px;background:linear-gradient(90deg,#27313a,#53606a,#202a33);border-radius:5px 5px 9px 9px}
+.leg.left{left:24px;transform:rotate(3deg)}.leg.right{left:60px;transform:rotate(-3deg)}
+.boot{position:absolute;top:215px;width:37px;height:17px;background:#151b20;border-radius:5px 10px 5px 5px}.boot.l{left:16px}.boot.r{left:58px}
+.arm{position:absolute;top:61px;width:22px;height:81px;background:linear-gradient(90deg,#26332f,#65745b);border-radius:12px}.arm.l{left:5px;transform:rotate(12deg)}.arm.r{right:4px;transform:rotate(-13deg)}
+.gun{position:absolute;top:94px;right:-19px;width:70px;height:9px;background:#161b20;border:2px solid #65727b;transform:rotate(-15deg);border-radius:3px}
+.spinHint{position:absolute;bottom:7px;z-index:2;color:#fff;font-size:11px;text-shadow:0 2px 4px #000}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.primary{background:linear-gradient(135deg,#ffdc7d,#e68a2e);font-weight:900;color:#17191c}.secondary{background:#2a405a;color:#fff;border:1px solid #ffffff2a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rankline{display:flex;align-items:center;gap:12px}.medal{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffe5a0,#a9662b);border:4px solid #ffdf9a;color:#473016;font-size:28px}
+.bar{height:8px;background:#07101b;border-radius:20px;margin:10px 0;overflow:hidden}.bar i{display:block;width:56%;height:100%;background:linear-gradient(90deg,#59e4e8,#ffca61)}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modegrid button{background:#243b55;color:#fff;text-align:left;border:1px solid #ffffff22}.modegrid button.selected{border-color:#ffca61;background:#4b3c2a}
+.map{height:120px;border-radius:11px;position:relative;overflow:hidden;background:linear-gradient(145deg,#386653,#536a4c 45%,#254b60);border:1px solid #ffffff2b}
+.island{position:absolute;inset:15px 25px;border-radius:40% 55% 44% 50%;background:linear-gradient(130deg,#91a66d,#527d5b 50%,#b39a67);transform:rotate(-9deg);border:3px solid #d2c18a66}
+.plane{position:absolute;top:12px;left:13px;font-size:25px;transform:rotate(25deg)}.mapname{position:absolute;bottom:9px;left:12px;font-weight:1000;letter-spacing:2px;text-shadow:0 2px 5px #000}
+.game{display:none}.game.active{display:block}.arena{height:390px;background:#243c32;border-radius:13px;position:relative;overflow:hidden;border:2px solid #8ba17a}
+#gameCanvas{width:100%;height:100%;display:block;touch-action:none}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.pad{display:flex;gap:8px;justify-content:center;margin-top:10px}.pad button{width:58px;height:52px;background:#263d58;color:white;font-size:20px;border:1px solid #ffffff35;touch-action:none}
+.notice{font-size:11px;color:#aebdd0;margin-top:7px}
+@media(max-width:650px){.lobby{grid-template-columns:1fr}.avatarStage{height:280px}.grid{grid-template-columns:1fr}.arena{height:55vh;min-height:320px}}
+</style></head>
+<body>
+<header><div><div class="logo">♛ ROYAL STRIKE</div><div class="small">BATTLE ROYALE • ALPAJ MAP</div></div><button class="secondary" id="lang">বাংলা / EN</button></header>
+<main>
+<div id="lobbyView">
+<section class="panel lobby">
+ <div><div class="gold small">SEASON 1 • SURVIVOR'S CALL</div><h1>ROYAL STRIKE</h1><p data-bn="তোমার ফাইটারকে ঘুরিয়ে দেখো। ALPAJ MAP-এ নামো এবং বেঁচে থাকো!" data-en="Spin your fighter. Drop into ALPAJ MAP and survive!">তোমার ফাইটারকে ঘুরিয়ে দেখো। ALPAJ MAP-এ নামো এবং বেঁচে থাকো!</p>
+ <div class="controls"><button class="primary" id="start">▶ ম্যাচ শুরু</button><button class="secondary" id="rotate">⟳ ঘোরানো বন্ধ</button></div>
+ <p class="muted">Character preview • Auto 360° rotation</p></div>
+ <div class="avatarStage"><div class="avatar" id="avatar"><div class="hair"></div><div class="head"></div><div class="visor"></div><div class="torso"></div><div class="strap"></div><div class="belt"></div><div class="arm l"></div><div class="arm r"></div><div class="leg left"></div><div class="leg right"></div><div class="boot l"></div><div class="boot r"></div><div class="gun"></div></div><div class="spinHint">360° CHARACTER PREVIEW</div></div>
+</section>
+<div class="grid">
+<section class="panel"><h3>◆ <span data-bn="র‍্যাঙ্ক সিস্টেম" data-en="RANK SYSTEM">র‍্যাঙ্ক সিস্টেম</span></h3><div class="rankline"><div class="medal">◆</div><div><div class="muted">CS RANK</div><div class="gold" style="font-size:22px">GOLD II</div><div class="muted">1,280 RP • PLATINUM next</div></div></div><div class="bar"><i></i></div><div class="muted">280 / 500 RP</div></section>
+<section class="panel"><h3 data-bn="গেম মোড" data-en="GAME MODES">গেম মোড</h3><div class="modegrid"><button class="selected">⚔ CS RANK</button><button>🪂 BR RANK</button><button>🎯 CLASSIC</button><button>🏋 TRAINING</button></div></section>
+<section class="panel"><h3 data-bn="ম্যাপ ও বিমান" data-en="MAP & DROP PLANE">ম্যাপ ও বিমান</h3><div class="map"><div class="island"></div><div class="plane">✈</div><div class="mapname">ALPAJ MAP</div></div></section>
+<section class="panel"><h3 data-bn="প্লেয়ার স্ট্যাটাস" data-en="PLAYER STATUS">প্লেয়ার স্ট্যাটাস</h3><div class="rankline"><div class="medal">24</div><div><b>LEVEL 24</b><div class="muted">12 WINS • 28 MATCHES</div></div></div></section>
+</div></div>
+<div id="gameView" class="game">
+ <div class="hud"><div><b class="gold">ALPAJ MAP • SURVIVAL</b><div class="muted" id="score">ENEMIES: 5 • HEALTH: 100</div></div><button class="secondary" id="back">← লবিতে ফেরত</button></div>
+ <div class="arena"><canvas id="gameCanvas" width="720" height="520"></canvas></div>
+ <div class="pad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button><button id="shoot" class="primary">FIRE</button></div>
+ <div class="notice" data-bn="বোতাম বা কিবোর্ডের তীর চিহ্ন দিয়ে নড়াচড়া করো। FIRE চাপলে গুলি ছোড়ে।" data-en="Move with arrow buttons or keyboard. Tap FIRE to shoot.">বোতাম বা কিবোর্ডের তীর চিহ্ন দিয়ে নড়াচড়া করো। FIRE চাপলে গুলি ছোড়ে।</div>
+</div>
+</main>
+<script>
+let lang='bn',spinning=true;const avatar=document.getElementById('avatar');
+document.getElementById('rotate').onclick=()=>{spinning=!spinning;avatar.style.animationPlayState=spinning?'running':'paused';document.getElementById('rotate').textContent=spinning?'⟳ ঘোরানো বন্ধ':'⟳ আবার ঘোরাও'};
+document.getElementById('lang').onclick=()=>{lang=lang==='bn'?'en':'bn';document.querySelectorAll('[data-bn]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('lang').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা'};
+const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');let player={x:360,y:260,hp:100},enemies=[],bullets=[],keys={},running=false,score=0;
+function reset(){player={x:360,y:260,hp:100};enemies=[];bullets=[];score=0;for(let i=0;i<5;i++)enemies.push({x:80+Math.random()*560,y:70+Math.random()*380,alive:true});}
+function draw(){ctx.clearRect(0,0,720,520);ctx.fillStyle='#42634b';ctx.fillRect(0,0,720,520);ctx.strokeStyle='#77916b';ctx.lineWidth=3;for(let i=0;i<720;i+=65){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+90,520);ctx.stroke()}ctx.fillStyle='#78866b';[[90,90],[580,100],[160,410],[570,390],[355,80]].forEach(([x,y])=>{ctx.fillRect(x-20,y-13,40,26);ctx.fillStyle='#4a584b';ctx.fillRect(x-12,y-5,24,10);ctx.fillStyle='#78866b'});
+enemies.forEach(e=>{if(!e.alive)return;ctx.fillStyle='#d85b4d';ctx.beginPath();ctx.arc(e.x,e.y,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#201c20';ctx.fillRect(e.x-8,e.y+8,16,17)});
+bullets.forEach(b=>{ctx.fillStyle='#ffe27c';ctx.beginPath();ctx.arc(b.x,b.y,5,0,Math.PI*2);ctx.fill()});
+ctx.fillStyle='#58dfe6';ctx.beginPath();ctx.arc(player.x,player.y,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#172633';ctx.fillRect(player.x-5,player.y-20,10,11);ctx.fillStyle='#fff';ctx.fillRect(player.x+10,player.y-3,20,5);
+ctx.fillStyle='#fff';ctx.font='16px system-ui';ctx.fillText('ALPAJ MAP',18,28);document.getElementById('score').textContent='ENEMIES: '+enemies.filter(e=>e.alive).length+' • HEALTH: '+player.hp+' • KILLS: '+score;
+}
+function step(){if(!running)return;let s=3.5;if(keys.up)player.y-=s;if(keys.down)player.y+=s;if(keys.left)player.x-=s;if(keys.right)player.x+=s;player.x=Math.max(18,Math.min(702,player.x));player.y=Math.max(35,Math.min(502,player.y));
+bullets.forEach(b=>{b.x+=b.vx;b.y+=b.vy;enemies.forEach(e=>{if(e.alive&&Math.hypot(e.x-b.x,e.y-b.y)<19){e.alive=false;b.dead=true;score++}})});bullets=bullets.filter(b=>!b.dead&&b.x>0&&b.x<720&&b.y>0&&b.y<520);
+enemies.forEach(e=>{if(e.alive){let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*.35;e.y+=dy/d*.35;if(d<24){player.hp=Math.max(0,player.hp-.03)}}});draw();if(enemies.every(e=>!e.alive)){running=false;alert('ALPAJ MAP cleared! You win the demo.')}if(player.hp<=0){running=false;alert('Game over! Try again.')}requestAnimationFrame(step)}
+function shoot(){if(!running)return;let target=enemies.find(e=>e.alive);if(!target)return;let dx=target.x-player.x,dy=target.y-player.y,d=Math.hypot(dx,dy)||1;bullets.push({x:player.x,y:player.y,vx:dx/d*8,vy:dy/d*8})}
+document.getElementById('start').onclick=()=>{document.getElementById('lobbyView').style.display='none';document.getElementById('gameView').classList.add('active');reset();running=true;draw();requestAnimationFrame(step)};
+document.getElementById('back').onclick=()=>{running=false;document.getElementById('gameView').classList.remove('active');document.getElementById('lobbyView').style.display='block'};
+document.getElementById('shoot').onclick=shoot;
+document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[d]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false))});
+window.addEventListener('keydown',e=>{let m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',' ':'fire'};if(m[e.key]){keys[m[e.key]]=true;if(m[e.key]==='fire')shoot()}});window.addEventListener('keyup',e=>{let m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',' ':'fire'};if(m[e.key])keys[m[e.key]]=false});
+draw();
+</script><script>/* App install note: Android orientation is requested after a user gesture where supported. */ document.getElementById("start").addEventListener("click",()=>{if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().then(()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{});}).catch(()=>{});}}, {once:true}); if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script></body></html>
